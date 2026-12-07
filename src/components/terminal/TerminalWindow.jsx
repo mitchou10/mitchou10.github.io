@@ -13,7 +13,7 @@ const TRAFFIC_LIGHTS = [
 
 function MacTitleBar({ title }) {
   return (
-    <div className="relative flex h-7 items-center border-b border-black/60 bg-gradient-to-b from-[#3d3d3f] to-[#2f2f31] px-3">
+    <div className="relative flex h-7 items-center border-b border-black/60 bg-linear-to-b from-[#3d3d3f] to-[#2f2f31] px-3">
       <div className="flex gap-2" aria-hidden="true">
         {TRAFFIC_LIGHTS.map((color) => (
           <span key={color} className={cn('h-3 w-3 rounded-full ring-1 ring-inset', color)} />
@@ -40,7 +40,7 @@ function DefaultTitleBar({ title }) {
 export default function TerminalWindow({ id, title, className, children }) {
   const TitleBar = MAC_BAR ? MacTitleBar : DefaultTitleBar;
   return (
-    <Card id={id} className={cn('scroll-mt-20 overflow-hidden bg-card/80 backdrop-blur-sm', className)}>
+    <Card id={id} className={cn('scroll-mt-20 overflow-hidden bg-card/80 backdrop-blur-xs', className)}>
       <TitleBar title={title} />
       <div className="space-y-4 p-4 sm:p-6">{children}</div>
     </Card>
