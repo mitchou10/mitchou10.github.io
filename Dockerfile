@@ -1,11 +1,14 @@
 FROM node:22-alpine AS base
 
 WORKDIR /app
+RUN chown node:node /app
 
-COPY package*.json ./
+USER node
+
+COPY --chown=node:node package*.json ./
 RUN npm ci
 
-COPY . .
+COPY --chown=node:node . .
 
 EXPOSE 5173
 

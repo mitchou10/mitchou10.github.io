@@ -32,7 +32,7 @@ function GlobeModal({ onClose }) {
 
     return () => {
       mounted = false;
-      try { if (globeInstance?.renderer) globeInstance.renderer().dispose(); } catch (_) {}
+      try { if (globeInstance?.renderer) globeInstance.renderer().dispose(); } catch { /* renderer already disposed */ }
     };
   }, []);
 
