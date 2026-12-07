@@ -9,8 +9,6 @@ export default {
     search: 'recherche',
     language: 'Langue',
     present: 'présent',
-    expand: 'détails',
-    collapse: 'réduire',
     tech: 'stack',
     education: 'formation',
     interests: "centres d'intérêt",

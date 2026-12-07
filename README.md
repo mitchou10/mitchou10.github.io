@@ -10,43 +10,45 @@ Personal Data/AI portfolio built with React + Vite, deployed on GitHub Pages.
 
 - React 19
 - Vite 8
-- Tailwind CSS
-- shadcn-style utilities (cva, clsx, tailwind-merge)
-- KaTeX (formula rendering)
+- Tailwind CSS 4
+- shadcn/ui primitives (Card, Badge, Separator, Button) with cva, clsx and tailwind-merge
 - Lucide React (icons)
+- JetBrains Mono (self-hosted through Fontsource)
 
 ## Features
 
-- One-page portfolio: Hero, About, Experiences, Projects, Contact
-- Smooth centered section navigation
-- Built-in search (Ctrl+K / Cmd+K)
-- Local search + remote Markdown docs search (raw GitHub)
-- JSON-driven content for easy updates
-- App version displayed in the header (ex: v0.0.0)
+- One-page portfolio with a terminal look: hero, search, about, experience, projects, skills, contact
+- FR / EN: browser language detection, language toggle, choice kept in `localStorage`
+- Keyword search over the whole portfolio (Ctrl+K / Cmd+K): case and accent insensitive, every word must match
+- `llms.txt`, `llms-full.txt` and `llms-full.fr.txt`, generated from the same content as the page
+- macOS-style window title bar on Safari (preview it anywhere with `?titlebar=mac`)
+- App version shown in the footer, linked to its GitHub release
 
-## Editable Data
+## Editable content
 
-Main content can be edited without touching JSX:
+Everything shown on the page lives in `src/content/`, no JSX to touch:
 
-- Experiences: src/data/experiences.json
-- Skills Experiences: src/data/experience-skills.json
-- Historical skills panel data (if used): src/data/current-allocation.json
-- Remote docs sources: src/config/searchDocs.js
+- `shared.js`: facts that do not depend on the language (links, experiences with dates and stack, project ids)
+- `en.js` and `fr.js`: texts, one file per language, same structure
 
-Experience example:
+Experience example (`shared.js`), its bullets are in `en.js` and `fr.js` under `experiences.<id>`:
 
-```json
+```js
 {
-	"date": "2024-12-01",
-	"startDate": "2024-12-01",
-	"endDate": null,
-	"title": "French Ministry - DTNUM - Senior Data Scientist",
-	"description": "Delivered GenAI document analysis systems...",
-	"tools": ["Python", "FastAPI", "Kubernetes"]
+  id: 'dtnum',
+  company: "Ministère de l'Intérieur - DTNUM",
+  role: 'Lead Data Scientist',
+  start: '2024-12',
+  end: null,
+  location: 'Paris, France',
+  tech: ['Python', 'PyTorch', 'Kubernetes'],
 }
 ```
 
-## Lancer en Local
+The `llms*.txt` files are rebuilt from these files by `scripts/generate-llms.mjs` on every `npm run dev` and
+`npm run build`. They are not committed.
+
+## Run locally
 
 ```bash
 npm install
@@ -72,41 +74,34 @@ make docker-down
 
 App runs on http://localhost:5173.
 
-## Version Front
+## App version
 
-The version shown in the header comes from package.json:
+The version shown in the footer comes from `package.json`:
 
-- source: package.json -> version
-- build injection: vite.config.js via import.meta.env.VITE_APP_VERSION
+- source: `package.json` -> `version`
+- build injection: `vite.config.js` via `import.meta.env.VITE_APP_VERSION`
 
-To update the visible version in the frontend:
+It is bumped by release-please when a release pull request is merged. For a local change, update `package.json` and
+restart `npm run dev` (or rebuild Docker).
 
-1. Update package.json
-2. Restart npm run dev (or rebuild Docker)
-
-## Structure Projet
-## Project Structure
+## Project structure
 
 ```text
+scripts/
+	generate-llms.mjs        builds public/llms*.txt from src/content
 src/
 	components/
-		Navbar.jsx
-		Hero.jsx
-		About.jsx
-		Timeline.jsx
-		TimelineVisuals.jsx
-		Projects.jsx
-		Contact.jsx
-		SearchDialog.jsx
-	config/
-		searchDocs.js
-	data/
-		experiences.json
-		experience-skills.json
-		current-allocation.json
+		Navbar.jsx           navigation, search shortcut, language toggle
+		sections/            Hero, Search, About, Experience, Projects, Skills, Contact, Footer
+		terminal/            TerminalWindow (title bar) and Prompt
+		icons/               brand icons (GitHub, LinkedIn)
+		ui/                  shadcn primitives
+	content/                 shared.js, en.js, fr.js
+	i18n/                    language provider and useLanguage hook
+	lib/                     search engine, browser detection, class-name helper
 	App.jsx
 	main.jsx
-	index.css
+	index.css                Tailwind 4 entry, theme tokens
 ```
 
 ## Deployment GitHub Pages
