@@ -40,7 +40,7 @@ function GlobePanel() {
     return () => {
       clearTimeout(t);
       mounted = false;
-      try { if (globe?.renderer) globe.renderer().dispose(); } catch (_) {}
+      try { if (globe?.renderer) globe.renderer().dispose(); } catch { /* renderer already disposed */ }
     };
   }, []);
 

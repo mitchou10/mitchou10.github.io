@@ -374,7 +374,7 @@ export default function AskMeChat() {
                               document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                               return;
                             }
-                          } catch (e) {
+                          } catch {
                             // ignore and fallback to scroll
                           }
                           document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -408,7 +408,7 @@ export default function AskMeChat() {
                               document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                               return;
                             }
-                          } catch (e) {
+                          } catch {
                             // ignore and fallback to scroll
                           }
                           document.querySelector(m.source?.href || '#about')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
