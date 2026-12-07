@@ -4,12 +4,16 @@
   "version": "0.4.1",
   "type": "module",
   "scripts": {
+    "llms": "node scripts/generate-llms.mjs",
+    "predev": "npm run llms",
     "dev": "vite",
+    "prebuild": "npm run llms",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "globe.gl": "^2.27.0",
