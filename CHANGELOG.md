@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.5.0](https://github.com/mitchou10/mitchou10.github.io/compare/v0.4.1...v0.5.0) (2026-12-07)
+
+
+### Features
+
+* redesign portfolio with terminal theme, FR/EN i18n and llms.txt ([0a91b64](https://github.com/mitchou10/mitchou10.github.io/commit/0a91b6481298513191d313759dafc6d591060487))
+* replace Ask Me with a keyword search over the portfolio content ([a7a8a16](https://github.com/mitchou10/mitchou10.github.io/commit/a7a8a16a4d9560f0d56a44e331f13b8718da2769))
+* show app version in the footer, linked to its release ([25ad457](https://github.com/mitchou10/mitchou10.github.io/commit/25ad4577b17dcf7f4c66ba6de5c2c61b3b64b4b5))
+* use a terminal prompt as the favicon ([a7d5f82](https://github.com/mitchou10/mitchou10.github.io/commit/a7d5f82c463b3c1ef4836f00e8fc3d8d036b4878))
+
 ## [0.4.1](https://github.com/mitchou10/mitchou10.github.io/compare/v0.4.0...v0.4.1) (2026-12-07)
 
 
