@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { ChevronRight } from 'lucide-react';
 
@@ -16,11 +16,18 @@ function Entry({ experience, bullets, defaultOpen }) {
   const { lang, content } = useLanguage();
   const { ui } = content;
   const [open, setOpen] = useState(defaultOpen);
+  const entryId = `experience-${experience.id}`;
+
+  useEffect(() => {
+    const onOpen = (event) => event.detail === entryId && setOpen(true);
+    window.addEventListener('open-experience', onOpen);
+    return () => window.removeEventListener('open-experience', onOpen);
+  }, [entryId]);
   const panelId = `exp-${experience.id}`;
   const period = `${formatMonth(experience.start, lang)} → ${experience.end ? formatMonth(experience.end, lang) : ui.present}`;
 
   return (
-    <li className="rounded-md border bg-background/40">
+    <li id={entryId} className="scroll-mt-24 rounded-md border bg-background/40">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}

@@ -17,7 +17,7 @@ export default function Projects() {
           const project = content.projects[id];
           const link = PROJECT_LINKS[id];
           return (
-            <Card key={id} className="bg-background/40 shadow-none transition-colors hover:border-primary/60">
+            <Card key={id} id={`project-${id}`} className="scroll-mt-24 bg-background/40 shadow-none transition-colors hover:border-primary/60">
               <CardHeader className="p-4 pb-2">
                 <CardTitle className="text-sm">
                   <span className="text-muted-foreground">./</span>
