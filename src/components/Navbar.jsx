@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
 import { Search } from 'lucide-react';
 
@@ -7,10 +7,8 @@ import { LANGUAGES, useLanguage } from '@/i18n';
 import { cn } from '@/lib/utils';
 import { PROFILE } from '@/content/shared';
 
-import SearchDialog from './SearchDialog';
-
 const NAV = [
-  { key: 'ask', href: '#ask-me' },
+  { key: 'search', href: '#search' },
   { key: 'about', href: '#about' },
   { key: 'experience', href: '#experiences' },
   { key: 'projects', href: '#projects' },
@@ -18,25 +16,19 @@ const NAV = [
   { key: 'contact', href: '#contact' },
 ];
 
+const focusSearch = () => window.dispatchEvent(new Event('focus-search'));
+
 export default function Navbar() {
   const { lang, setLang, content } = useLanguage();
-  const [searchOpen, setSearchOpen] = useState(false);
-
   useEffect(() => {
     const onKeyDown = (event) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
-        setSearchOpen(true);
+        focusSearch();
       }
     };
-    const onOpenSearch = () => setSearchOpen(true);
-
     window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('open-site-search', onOpenSearch);
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('open-site-search', onOpenSearch);
-    };
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
   const goTo = (event, href) => {
@@ -66,7 +58,7 @@ export default function Navbar() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-1">
-            <Button variant="ghost" size="sm" className="h-8 gap-2 px-2 text-xs" onClick={() => setSearchOpen(true)} aria-label={content.ui.search}>
+            <Button variant="ghost" size="sm" className="h-8 gap-2 px-2 text-xs" onClick={focusSearch} aria-label={content.ui.search}>
               <Search />
               <kbd className="hidden rounded border bg-secondary px-1 text-[10px] text-muted-foreground sm:inline">Ctrl K</kbd>
             </Button>
@@ -89,7 +81,6 @@ export default function Navbar() {
           </div>
         </div>
       </header>
-      <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }
