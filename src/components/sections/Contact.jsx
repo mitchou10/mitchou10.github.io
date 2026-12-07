@@ -1,11 +1,10 @@
-import { Github, Linkedin } from 'lucide-react';
-
+import { GithubIcon, LinkedinIcon } from '@/components/icons/BrandIcons';
 import Prompt from '@/components/terminal/Prompt';
 import TerminalWindow from '@/components/terminal/TerminalWindow';
 import { PROFILE } from '@/content/shared';
 import { useLanguage } from '@/i18n';
 
-const ICONS = { github: Github, linkedin: Linkedin };
+const ICONS = { github: GithubIcon, linkedin: LinkedinIcon };
 
 export default function Contact() {
   const { content } = useLanguage();
