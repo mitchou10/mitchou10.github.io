@@ -31,7 +31,7 @@ export default function Projects() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline"
+                    className="flex w-fit items-center gap-1.5 text-xs text-primary hover:underline"
                   >
                     {link.label}
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />

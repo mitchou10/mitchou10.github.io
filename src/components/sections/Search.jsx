@@ -69,7 +69,7 @@ export default function Search() {
           aria-label={copy.title}
           autoComplete="off"
           spellCheck={false}
-          className="h-11 w-full rounded-md border bg-background/60 pl-3 pr-10 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring [&::-webkit-search-cancel-button]:hidden"
+          className="h-11 w-full rounded-md border bg-background/60 pl-3 pr-10 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-hidden focus:ring-1 focus:ring-ring [&::-webkit-search-cancel-button]:hidden"
         />
         {query && (
           <button
@@ -128,7 +128,7 @@ export default function Search() {
                     <Badge variant="outline" className="shrink-0">
                       {copy.types[result.type]}
                     </Badge>
-                    <span className="min-w-0 break-words text-sm font-semibold">
+                    <span className="min-w-0 wrap-break-word text-sm font-semibold">
                       <Highlighted text={result.title} tokens={tokens} />
                     </span>
                   </span>

@@ -14,12 +14,12 @@ export default function Hero() {
   const { hero, ui } = content;
 
   return (
-    <TerminalWindow id="hero" title={`${PROFILE.handle} — zsh`} className="min-h-[26rem]">
+    <TerminalWindow id="hero" title={`${PROFILE.handle} — zsh`} className="min-h-104">
       <Prompt cmd={ui.cmd.whoami} />
       <div className="space-y-4 pl-0 sm:pl-2">
         <p className="text-xs uppercase tracking-[0.25em] text-primary">{hero.kicker}</p>
-        <h1 className="max-w-3xl text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">{hero.title}</h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">{hero.summary}</p>
+        <h1 className="max-w-3xl text-3xl/tight font-bold sm:text-4xl/10 lg:text-5xl/none">{hero.title}</h1>
+        <p className="max-w-2xl text-sm/relaxed text-muted-foreground sm:text-base/6">{hero.summary}</p>
         <div className="flex flex-wrap gap-2">
           {hero.stack.map((item) => (
             <Badge key={item} variant="outline">
