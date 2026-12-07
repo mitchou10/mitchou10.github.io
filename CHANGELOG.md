@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/mitchou10/mitchou10.github.io/compare/v0.4.0...v0.4.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* resolve lint errors, form-data CVE and run Docker image as non-root ([7971e13](https://github.com/mitchou10/mitchou10.github.io/commit/7971e13435625d9a320072d2b2bdb7df9e210193))
+
 ## [0.4.0](https://github.com/mitchou10/mitchou10.github.io/compare/v0.3.1...v0.4.0) (2026-04-10)
 
 
