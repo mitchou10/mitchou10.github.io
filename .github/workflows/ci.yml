@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  pull_request:
+    # `edited` re-runs the commit lint when the PR title is renamed.
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-commits:
+    if: github.event_name == 'pull_request'
+    uses: Mitchou10/github-workflow/.github/workflows/lint-commits.yml@v0
+    permissions:
+      contents: read
+
+  gitleaks:
+    uses: Mitchou10/github-workflow/.github/workflows/scan-gitleaks.yml@v0
+    permissions:
+      contents: read
+
+  trivy-fs:
+    uses: Mitchou10/github-workflow/.github/workflows/scan-trivy.yml@v0
+    permissions:
+      contents: read
+
+  trivy-config:
+    uses: Mitchou10/github-workflow/.github/workflows/scan-trivy.yml@v0
+    permissions:
+      contents: read
+    with:
+      SCAN_TYPE: config
+
+  lint-build:
+    name: Lint and build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  # The only check to require in the branch protection.
+  gate:
+    if: ${{ always() }}
+    needs: [lint-commits, gitleaks, trivy-fs, trivy-config, lint-build]
+    uses: Mitchou10/github-workflow/.github/workflows/status-gate.yml@v0
+    with:
+      NEEDS: ${{ toJSON(needs) }}
+      ALLOW_SKIPPED: true # lint-commits only runs on pull requests
