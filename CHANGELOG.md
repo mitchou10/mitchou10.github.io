@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/mitchou10/mitchou10.github.io/compare/v0.5.0...v0.6.0) (2026-12-07)
+
+
+### Features
+
+* use a macOS-style title bar for terminal windows on Safari ([97d2bd9](https://github.com/mitchou10/mitchou10.github.io/commit/97d2bd97488219c2e61793979e308ef267cae0b1))
+
 ## [0.5.0](https://github.com/mitchou10/mitchou10.github.io/compare/v0.4.1...v0.5.0) (2026-12-07)
 
 
